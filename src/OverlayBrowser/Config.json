@@ -1,0 +1,7 @@
+{
+  "SeekStepSeconds": 5,
+  "SwallowMouseXButtons": true,
+  "SwallowKeyboardKeys": false,
+  "TogglePlayPauseKey": "~",
+  "SeekBackKey": "0"
+}
