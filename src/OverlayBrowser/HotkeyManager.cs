@@ -6,9 +6,16 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Input;
 using System.Windows.Threading;
+using System.Collections.Generic;
 
 namespace OverlayBrowser
 {
+    public class FavoriteItem
+    {
+        public string Title { get; set; }
+        public string Url { get; set; }
+    }
+
     public class HotkeyManager : IDisposable
     {
         [DllImport("user32.dll")]
@@ -44,6 +51,7 @@ namespace OverlayBrowser
         private Config _config;
         private uint _toggleVk;
         private uint _seekBackVk;
+
         private HwndSourceHook _hook;
         private IntPtr _hwnd;
         private IntPtr _mouseHook = IntPtr.Zero;
@@ -94,7 +102,7 @@ namespace OverlayBrowser
             _config = cfg ?? new Config();
             _toggleVk = ParseVk(_config.TogglePlayPauseKey, 0xC0);
             _seekBackVk = ParseVk(_config.SeekBackKey, 0x30);
-
+            
             if (!registerHotkeys) return;
 
             try { UnregisterHotKey(_hwnd, 1); } catch { }
@@ -127,8 +135,22 @@ namespace OverlayBrowser
                 {
                     var data = Marshal.PtrToStructure<MSLLHOOKSTRUCT>(lParam);
                     int xbtn = (data.mouseData >> 16) & 0xFFFF;
-                    if (xbtn == 1) _actions.TogglePlayPause();
-                    else if (xbtn == 2) _actions.SeekSeconds(_config.SeekStepSeconds * -1);
+                    
+                    // Determine which key to map to based on XButton
+                    string targetKey = xbtn == 1 ? _config.MouseX1TargetKey : _config.MouseX2TargetKey;
+                    
+                    if (!string.IsNullOrEmpty(targetKey))
+                    {
+                        if (string.Equals(targetKey, _config.TogglePlayPauseKey, StringComparison.OrdinalIgnoreCase))
+                        {
+                            _actions.TogglePlayPause();
+                        }
+                        else if (string.Equals(targetKey, _config.SeekBackKey, StringComparison.OrdinalIgnoreCase))
+                        {
+                            _actions.SeekSeconds(_config.SeekStepSeconds * -1);
+                        }
+                    }
+
                     return _config.SwallowMouseXButtons ? new IntPtr(1) : CallNextHookEx(_mouseHook, nCode, wParam, lParam);
                 }
                 if (msg == WM_XBUTTONUP)
@@ -350,6 +372,12 @@ namespace OverlayBrowser
         public bool SwallowKeyboardKeys { get; set; } = false;
         public string TogglePlayPauseKey { get; set; } = "~";
         public string SeekBackKey { get; set; } = "0";
+        public bool AutoFullscreen { get; set; } = true;
+
+        public string MouseX1TargetKey { get; set; } = "~"; // Default: Map Back button to Toggle
+        public string MouseX2TargetKey { get; set; } = "0"; // Default: Map Forward button to SeekBack
+
+        public List<FavoriteItem> Favorites { get; set; } = new List<FavoriteItem>();
 
         // 新增：记住上次的 URL 和窗口状态
         public string LastUrl { get; set; } = "https://www.bilibili.com";

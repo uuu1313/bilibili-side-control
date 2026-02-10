@@ -26,12 +26,13 @@ namespace OverlayBrowser
         {
             string toggleKey = HotkeyManager.FormatKeyForDisplay(_config.TogglePlayPauseKey);
             string seekBackKey = HotkeyManager.FormatKeyForDisplay(_config.SeekBackKey);
+            string mouseX1Key = HotkeyManager.FormatKeyForDisplay(_config.MouseX1TargetKey);
+            string mouseX2Key = HotkeyManager.FormatKeyForDisplay(_config.MouseX2TargetKey);
 
             ToggleBindingBox.Text = toggleKey;
             SeekBackBindingBox.Text = seekBackKey;
-
-            MouseBackMappingText.Text = $"鼠标侧键（后退 / XButton1）→ {toggleKey}";
-            MouseForwardMappingText.Text = $"鼠标侧键（前进 / XButton2）→ {seekBackKey}";
+            MouseX1BindingBox.Text = mouseX1Key;
+            MouseX2BindingBox.Text = mouseX2Key;
         }
 
         private void BeginCapture(TextBox box)
@@ -86,6 +87,14 @@ namespace OverlayBrowser
             else if (ReferenceEquals(_capturingBox, SeekBackBindingBox))
             {
                 _config.SeekBackKey = keyName;
+            }
+            else if (ReferenceEquals(_capturingBox, MouseX1BindingBox))
+            {
+                _config.MouseX1TargetKey = keyName;
+            }
+            else if (ReferenceEquals(_capturingBox, MouseX2BindingBox))
+            {
+                _config.MouseX2TargetKey = keyName;
             }
 
             _capturingBox = null;

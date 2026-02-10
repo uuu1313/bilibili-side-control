@@ -1,36 +1,104 @@
 <Window x:Class="OverlayBrowser.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="设置" Height="160" Width="240"
+        Title="设置" Height="100" Width="320"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
-        Background="#222" Foreground="White">
+        Background="#1E1E1E" Foreground="#CCCCCC"
+        WindowStyle="ToolWindow">
+    
+    <Window.Resources>
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2D2D30"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="BorderBrush" Value="#3E3E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3E3E42"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="BorderBrush" Value="#555555"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#007ACC"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="BorderBrush" Value="#007ACC"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ToggleSwitchStyle" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="Background" Value="#3E3E42"/>
+            <Setter Property="BorderBrush" Value="#555555"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                             <Border x:Name="Border" Width="36" Height="20" CornerRadius="10" Background="#3E3E42" BorderThickness="1" BorderBrush="#555555">
+                                 <Ellipse x:Name="Dot" Width="14" Height="14" HorizontalAlignment="Left" Margin="2,0,0,0" Fill="#CCCCCC"/>
+                             </Border>
+                             <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#4CAF50"/> <!-- Green for On -->
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#4CAF50"/>
+                                <Setter TargetName="Dot" Property="Fill" Value="White"/>
+                                <Setter TargetName="Dot" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="Dot" Property="Margin" Value="0,0,2,0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
     <Grid Margin="12">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="12"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="0" Text="设置" FontSize="16" FontWeight="SemiBold"/>
+            <!-- Left Column: Key Bindings -->
+            <Button Grid.Column="0"
+                    Content="按键绑定"
+                    Height="36"
+                    Style="{StaticResource ModernButtonStyle}"
+                    Click="KeyBindings_Click"/>
 
-        <Button Grid.Row="2"
-                Content="按键绑定"
-                Height="28"
-                Width="120"
-                Background="#444"
-                Foreground="White"
-                Click="KeyBindings_Click"/>
-
-        <Button Grid.Row="4"
-                Content="关闭"
-                Height="28"
-                Width="80"
-                HorizontalAlignment="Right"
-                Background="#444"
-                Foreground="White"
-                Click="Close_Click"/>
+            <!-- Right Column: Auto Fullscreen Toggle Container -->
+            <Border Grid.Column="2" Height="36" Background="#2D2D30" BorderBrush="#3E3E42" BorderThickness="1" CornerRadius="3" Padding="8,0">
+                <Grid>
+                    <TextBlock Text="自动全屏" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                    <CheckBox Name="AutoFullscreenCheck"
+                              HorizontalAlignment="Right"
+                              Style="{StaticResource ToggleSwitchStyle}"
+                              Checked="AutoFullscreen_Checked"
+                              Unchecked="AutoFullscreen_Unchecked"/>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

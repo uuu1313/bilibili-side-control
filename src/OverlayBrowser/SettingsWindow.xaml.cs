@@ -15,6 +15,9 @@ namespace OverlayBrowser
             _config = config ?? new Config();
             _configPath = configPath;
             _onConfigChanged = onConfigChanged;
+            
+            // Initialize toggle state
+            AutoFullscreenCheck.IsChecked = _config.AutoFullscreen;
         }
 
         private void KeyBindings_Click(object sender, RoutedEventArgs e)
@@ -29,6 +32,24 @@ namespace OverlayBrowser
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();
+        }
+
+        private void AutoFullscreen_Checked(object sender, RoutedEventArgs e)
+        {
+            _config.AutoFullscreen = true;
+            SaveConfig();
+        }
+
+        private void AutoFullscreen_Unchecked(object sender, RoutedEventArgs e)
+        {
+            _config.AutoFullscreen = false;
+            SaveConfig();
+        }
+
+        private void SaveConfig()
+        {
+            Config.Save(_configPath, _config);
+            _onConfigChanged?.Invoke();
         }
     }
 }

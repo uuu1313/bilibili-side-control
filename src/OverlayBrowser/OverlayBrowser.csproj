@@ -6,8 +6,22 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon Condition="Exists('Assets\\OverlayBrowser.ico')">Assets\OverlayBrowser.ico</ApplicationIcon>
+    <AssemblyName>GenshinHelper</AssemblyName>
+    <Product>攻略小助手</Product>
+    <ApplicationIcon>Assets\图图子.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <!-- Release Build Optimizations -->
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- WPF officially does not support Trimming, removing it to fix build error -->
+    <!-- <PublishTrimmed>true</PublishTrimmed> -->
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <Optimize>False</Optimize>
   </PropertyGroup>
@@ -18,6 +32,7 @@
     <None Include="Config.json">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </None>
-    <None Include="Assets\\OverlayBrowser.ico" Condition="Exists('Assets\\OverlayBrowser.ico')" />
+    <Resource Include="Assets\图图.ico" />
+    <Resource Include="Assets\图图子.ico" />
   </ItemGroup>
 </Project>

@@ -5,21 +5,123 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
         mc:Ignorable="d"
-        Title="Overlay Browser" Height="480" Width="800"
-        Topmost="True" ResizeMode="CanResizeWithGrip" WindowStyle="None">
+        Title="攻略小助手" Height="480" Width="800" Icon="Assets/图图.ico"
+        Topmost="True" ResizeMode="CanResizeWithGrip" WindowStyle="None"
+        Background="#1E1E1E" Foreground="#CCCCCC">
+    
+    <Window.Resources>
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2D2D30"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="BorderBrush" Value="#3E3E42"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3E3E42"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="BorderBrush" Value="#555555"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#007ACC"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="BorderBrush" Value="#007ACC"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style x:Key="DeleteButtonStyle" TargetType="Button" BasedOn="{StaticResource ModernButtonStyle}">
+            <Setter Property="Background" Value="#2D2D30"/>
+            <Setter Property="Foreground" Value="#E57373"/> <!-- Reddish text -->
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C62828"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+             <Setter Property="Background" Value="#3C3C3C"/>
+             <Setter Property="Foreground" Value="White"/>
+             <Setter Property="BorderThickness" Value="0"/>
+             <Setter Property="Padding" Value="4,2"/>
+             <Setter Property="VerticalContentAlignment" Value="Center"/>
+             <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="3" Padding="{TemplateBinding Padding}">
+                             <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+             </Setter>
+        </Style>
+    </Window.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="32"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <DockPanel Grid.Row="0" Background="#222" LastChildFill="False">
-            <Button Content="×" Width="32" Height="24" Margin="4" Foreground="White" Background="#444" Click="Close_Click"/>
-            <Button Content="上一个" Width="56" Height="24" Margin="4" Foreground="White" Background="#444" Click="Prev_Click"/>
-            <Button Content="下一个" Width="56" Height="24" Margin="4" Foreground="White" Background="#444" Click="Next_Click"/>
-            <TextBox Name="UrlBox" Width="250" Margin="4" VerticalAlignment="Center" Foreground="White" Background="#333" />
-            <Button Content="加载" Width="60" Height="24" Margin="4" Foreground="White" Background="#444" Click="Load_Click"/>
-            <Button Content="设置" Width="56" Height="24" Margin="4" Foreground="White" Background="#444" Click="Settings_Click"/>
+        
+        <!-- Control Bar -->
+        <DockPanel Grid.Row="0" Background="#252526" LastChildFill="False">
+            <!-- Window Controls -->
+            <Button Content="×" Width="24" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="Close_Click" ToolTip="关闭"/>
+            <Button Name="MaximizeBtn" Content="□" Width="24" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="Maximize_Click" ToolTip="最大化/还原 (切换网页全屏)"/>
+            <Button Content="-" Width="24" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="Minimize_Click" ToolTip="最小化"/>
+            
+            <!-- Navigation -->
+            <Button Content="←" Width="24" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="Prev_Click" ToolTip="上一个视频"/>
+            <Button Content="→" Width="24" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="Next_Click" ToolTip="下一个视频"/>
+            
+            <!-- Favorites -->
+            <Button Content="★" Width="24" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="Favorite_Click" ToolTip="收藏当前页面"/>
+
+            <!-- Address Bar -->
+            <TextBox Name="UrlBox" Width="220" Margin="4" Style="{StaticResource ModernTextBoxStyle}" KeyDown="UrlBox_KeyDown"/>
+            
+            <!-- Tools -->
+            <Button Name="ListBtn" Content="≡" Width="24" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="FavoritesList_Click" ToolTip="查看收藏列表"/>
+            <Button Content="加载" Width="40" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="Load_Click" ToolTip="加载网址"/>
+            <Button Content="设置" Width="40" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="Settings_Click" ToolTip="设置"/>
         </DockPanel>
+        
+        <!-- Favorites Popup -->
+        <Popup Name="FavoritesPopup" PlacementTarget="{Binding ElementName=ListBtn}" StaysOpen="False" Placement="Bottom">
+            <Border Background="#252526" BorderBrush="#3E3E42" BorderThickness="1" CornerRadius="3" Padding="2">
+                <ListBox Name="FavoritesListBox" Background="Transparent" BorderThickness="0" Foreground="#CCCCCC" Width="250" MaxHeight="300">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- Delete Button (Left) -->
+                                <Button Content="×" Grid.Column="0" Width="20" Height="20" Margin="0,0,5,0" Style="{StaticResource DeleteButtonStyle}" Click="DeleteFavorite_Click" ToolTip="删除"/>
+                                <!-- Title (Click to Navigate) -->
+                                <TextBlock Text="{Binding Title}" Grid.Column="1" VerticalAlignment="Center" Cursor="Hand" MouseLeftButtonUp="NavigateFavorite_Click" ToolTip="{Binding Url}" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+        </Popup>
+
         <wv2:WebView2 Grid.Row="1" Name="WebView"/>
     </Grid>
 </Window>
