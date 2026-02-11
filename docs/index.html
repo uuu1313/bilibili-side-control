@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilibili Side Control - 原神攻略小工具</title>
+    <meta name="description" content="专为PC端Bilibili用户设计的轻量级悬浮浏览器，支持侧键控制播放暂停，原神攻略好帮手。">
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/favicon.ico" alt="Logo">
+                <span>Bilibili Side Control</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#features">功能特性</a>
+                <a href="#download">下载安装</a>
+                <a href="https://github.com/uuu1313/bilibili-side-control" target="_blank" class="github-link">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>原神攻略小工具</h1>
+            <p>专为 PC 端 Bilibili 用户设计的轻量级悬浮浏览器。<br>侧键控制、自动全屏、收藏记忆，让攻略观看更轻松。</p>
+            <div class="hero-buttons">
+                <a href="#download" class="cta-button">立即下载 <i class="fas fa-download"></i></a>
+                <a href="https://github.com/uuu1313/bilibili-side-control" target="_blank" class="cta-button cta-secondary">查看源码</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2 class="section-title">核心功能</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-mouse"></i></div>
+                <h3>鼠标侧键控制</h3>
+                <p>支持侧键播放/暂停和快退。无需切屏寻找按钮，单手即可掌控视频进度，全屏游戏时的最佳伴侣。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-expand"></i></div>
+                <h3>智能自动全屏</h3>
+                <p>视频加载完成后自动进入网页全屏模式。合集连播时智能保持全屏状态，告别重复操作，享受沉浸体验。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-star"></i></div>
+                <h3>便捷收藏夹</h3>
+                <p>内置收藏功能，支持一键保存当前攻略视频。提供便捷的列表弹窗，快速跳转回看，轻松管理常用攻略。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-history"></i></div>
+                <h3>状态记忆</h3>
+                <p>自动记录上次的窗口位置、大小及最后播放的视频。下次启动一键恢复，无缝衔接之前的进度。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-window-maximize"></i></div>
+                <h3>极简悬浮设计</h3>
+                <p>无边框设计，支持置顶显示。全新优化的紧凑工具栏，尽可能减少对主屏幕内容的遮挡。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fab fa-edge"></i></div>
+                <h3>WebView2 内核</h3>
+                <p>基于 Microsoft Edge WebView2，享受原汁原味的 B 站 Web 端体验，支持登录、弹幕等所有功能。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="download-section">
+        <h2 class="section-title">下载与安装</h2>
+        <div class="download-options">
+            <div class="download-card">
+                <h3>发布版 (推荐)</h3>
+                <span class="tag">Release</span>
+                <p>最简单的使用方式，下载即用。</p>
+                <ul>
+                    <li>无需配置开发环境</li>
+                    <li>单文件/绿色版可选</li>
+                    <li>自动检查运行库</li>
+                </ul>
+                <a href="https://github.com/uuu1313/bilibili-side-control/releases" target="_blank" class="cta-button" style="width: 100%; text-align: center;">前往下载</a>
+            </div>
+            <div class="download-card">
+                <h3>自行构建</h3>
+                <span class="tag">Build</span>
+                <p>适合开发者或需要自定义修改的用户。</p>
+                <ul>
+                    <li>需要 .NET 8 SDK</li>
+                    <li>支持源码修改</li>
+                    <li>自定义编译参数</li>
+                </ul>
+                <a href="https://github.com/uuu1313/bilibili-side-control" target="_blank" class="cta-button cta-secondary" style="width: 100%; text-align: center;">查看仓库</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="https://github.com/uuu1313/bilibili-side-control">GitHub 仓库</a>
+            <a href="https://github.com/uuu1313/bilibili-side-control/issues">反馈问题</a>
+            <a href="https://github.com/uuu1313/bilibili-side-control/releases">版本发布</a>
+        </div>
+        <p class="copyright">© 2026 Bilibili Side Control. Released under the MIT License.</p>
+    </footer>
+</body>
+</html>
