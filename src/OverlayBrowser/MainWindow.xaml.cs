@@ -181,12 +181,8 @@ namespace OverlayBrowser
                 WindowState = WindowState.Maximized;
                 MaximizeBtn.Content = "❐";
                 
-                // 最大化时：如果开启了自动化全屏，则退出全屏
-                if (_config.AutoFullscreen)
-                {
-                    // enter=false: 期望退出全屏
-                    ToggleWebpageFullscreen(enter: false);
-                }
+                // 最大化时：不再强制退出全屏
+                // if (_config.AutoFullscreen) { ToggleWebpageFullscreen(enter: false); }
             }
         }
 
@@ -245,7 +241,7 @@ namespace OverlayBrowser
             try
             {
                 var cfg = Config.Load(_configPath);
-                var win = new SettingsWindow(cfg, _configPath, () => { try { _hotkey?.ReloadFromConfig(); } catch { } }) { Owner = this };
+                var win = new SettingsWindow(cfg, _configPath, () => { try { _config = Config.Load(_configPath); _hotkey?.ReloadFromConfig(); } catch { } }) { Owner = this };
                 win.ShowDialog();
             }
             catch
@@ -274,14 +270,15 @@ namespace OverlayBrowser
             }
         }
 
-        private void FavoritesList_Click(object sender, RoutedEventArgs e)
+        private void FavoritesPopup_Opened(object sender, EventArgs e)
         {
-            FavoritesPopup.IsOpen = !FavoritesPopup.IsOpen;
-            if (FavoritesPopup.IsOpen)
-            {
-                FavoritesListBox.ItemsSource = null;
-                FavoritesListBox.ItemsSource = _config.Favorites;
-            }
+            FavoritesListBox.ItemsSource = null;
+            FavoritesListBox.ItemsSource = _config.Favorites;
+        }
+
+        private void FavoritesPopup_Closed(object sender, EventArgs e)
+        {
+            ListBtn.IsChecked = false;
         }
 
         private void DeleteFavorite_Click(object sender, RoutedEventArgs e)

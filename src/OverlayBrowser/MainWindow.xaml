@@ -5,19 +5,19 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
         mc:Ignorable="d"
-        Title="攻略小助手" Height="480" Width="800" Icon="Assets/图图.ico"
+        Title="攻略小助手" Height="480" Width="800" Icon="Assets/图图子.ico"
         Topmost="True" ResizeMode="CanResizeWithGrip" WindowStyle="None"
         Background="#1E1E1E" Foreground="#CCCCCC">
     
     <Window.Resources>
-        <Style x:Key="ModernButtonStyle" TargetType="Button">
+        <Style x:Key="ModernButtonStyle" TargetType="ButtonBase">
             <Setter Property="Background" Value="#2D2D30"/>
             <Setter Property="Foreground" Value="#CCCCCC"/>
             <Setter Property="BorderBrush" Value="#3E3E42"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="Button">
+                    <ControlTemplate TargetType="ButtonBase">
                         <Border Background="{TemplateBinding Background}" 
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
@@ -95,15 +95,15 @@
             <TextBox Name="UrlBox" Width="220" Margin="4" Style="{StaticResource ModernTextBoxStyle}" KeyDown="UrlBox_KeyDown"/>
             
             <!-- Tools -->
-            <Button Name="ListBtn" Content="≡" Width="24" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="FavoritesList_Click" ToolTip="查看收藏列表"/>
+            <ToggleButton Name="ListBtn" Content="≡" Width="24" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" ToolTip="查看收藏列表"/>
             <Button Content="加载" Width="40" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="Load_Click" ToolTip="加载网址"/>
             <Button Content="设置" Width="40" Height="24" Margin="2,4" Style="{StaticResource ModernButtonStyle}" Click="Settings_Click" ToolTip="设置"/>
         </DockPanel>
         
         <!-- Favorites Popup -->
-        <Popup Name="FavoritesPopup" PlacementTarget="{Binding ElementName=ListBtn}" StaysOpen="False" Placement="Bottom">
+        <Popup Name="FavoritesPopup" IsOpen="{Binding IsChecked, ElementName=ListBtn, Mode=TwoWay}" PlacementTarget="{Binding ElementName=ListBtn}" StaysOpen="False" Placement="Bottom" HorizontalOffset="-380" Opened="FavoritesPopup_Opened" Closed="FavoritesPopup_Closed">
             <Border Background="#252526" BorderBrush="#3E3E42" BorderThickness="1" CornerRadius="3" Padding="2">
-                <ListBox Name="FavoritesListBox" Background="Transparent" BorderThickness="0" Foreground="#CCCCCC" Width="250" MaxHeight="300">
+                <ListBox Name="FavoritesListBox" Background="Transparent" BorderThickness="0" Foreground="#CCCCCC" Width="450" MaxHeight="400">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Grid Margin="2">

@@ -32,7 +32,6 @@
     <None Include="Config.json">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </None>
-    <Resource Include="Assets\图图.ico" />
     <Resource Include="Assets\图图子.ico" />
   </ItemGroup>
 </Project>

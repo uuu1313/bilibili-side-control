@@ -43,9 +43,10 @@ namespace OverlayBrowser
 
         private void BindingBox_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (sender is TextBox tb)
+            if (sender is TextBox box)
             {
-                tb.Focus();
+                box.Text = "";
+                box.Focus();
                 e.Handled = true;
             }
         }
@@ -120,6 +121,11 @@ namespace OverlayBrowser
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             Close();
+        }
+
+        private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DragMove();
         }
     }
 }

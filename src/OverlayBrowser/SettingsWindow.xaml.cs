@@ -51,5 +51,10 @@ namespace OverlayBrowser
             Config.Save(_configPath, _config);
             _onConfigChanged?.Invoke();
         }
+
+        private void TitleBar_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            DragMove();
+        }
     }
 }
